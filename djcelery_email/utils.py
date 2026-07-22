@@ -42,7 +42,7 @@ def email_to_dict(message):
         message_dict['alternatives'] = message.alternatives
     if message.content_subtype != EmailMessage.content_subtype:
         message_dict["content_subtype"] = message.content_subtype
-    if message.mixed_subtype != EmailMessage.mixed_subtype:
+    if hasattr(message, 'mixed_subtype') and message.mixed_subtype != EmailMessage.mixed_subtype:
         message_dict["mixed_subtype"] = message.mixed_subtype
 
     attachments = message.attachments
